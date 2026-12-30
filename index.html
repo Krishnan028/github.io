@@ -24,9 +24,10 @@
   <!-- Day / night theme toggle -->
   <script>
     (function () {
+      document.documentElement.dataset.theme = 'light';
       try {
-        if (localStorage.getItem('kr-portfolio-theme') === 'light') {
-          document.documentElement.dataset.theme = 'light';
+        if (localStorage.getItem('kr-portfolio-theme-v2') === 'dark') {
+          document.documentElement.dataset.theme = 'dark';
         }
       } catch (_) {}
     }());
@@ -862,7 +863,7 @@
       toggle.addEventListener('click',function () {
         const next = root.dataset.theme === 'light' ? 'dark' : 'light';
         root.dataset.theme = next;
-        try { localStorage.setItem('kr-portfolio-theme',next); } catch (_) {}
+        try { localStorage.setItem('kr-portfolio-theme-v2',next); } catch (_) {}
         syncButton();
       });
     }());
